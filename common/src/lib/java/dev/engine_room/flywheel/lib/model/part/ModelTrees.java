@@ -4,6 +4,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Supplier;
 
 import org.jspecify.annotations.Nullable;
 
@@ -32,6 +33,10 @@ public final class ModelTrees {
 	});
 
 	private ModelTrees() {
+	}
+
+	public static ModelTree of(ModelLayerLocation layer, Material material, Supplier<ModelTree> supplier) {
+		return CACHE.computeIfAbsent(new ModelTreeKey(layer, Collections.emptySet(), null, material), k -> supplier.get());
 	}
 
 	public static ModelTree of(ModelLayerLocation layer, Material material) {
