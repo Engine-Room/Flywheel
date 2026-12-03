@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
+import dev.engine_room.vanillin.visuals.ItemVisual;
+
 import org.jspecify.annotations.Nullable;
 
 import dev.engine_room.vanillin.compose.ComposableEntityVisual;
@@ -92,15 +94,15 @@ public class VanillaVisuals {
 //		itemFrame(EntityType.GLOW_ITEM_FRAME).apply(EXPERIMENTAL);
 
 		// FIXME 1.21.11: port
-//		composable(EntityType.ITEM)
-//				.with(element(VisualElements.FIRE).build())
-//				.with(element(VisualElements.SHADOW).configure(new ShadowElement.Config(0.15f, 0.75f))
-//						.build())
-//				.with(element(VisualElements.ITEM_ENTITY).build())
-//				.shouldVisualize(((ctx, entity) -> ItemVisual.isSupported(entity)))
-//				.build()
-//				.skipVanillaRender(ItemVisual::isSupported)
-//				.apply(EXPERIMENTAL);
+		composable(EntityType.ITEM)
+				.with(element(VisualElements.FIRE).build())
+				.with(element(VisualElements.SHADOW).configure(new ShadowElement.Config(0.15f, 0.75f))
+						.build())
+				.with(element(VisualElements.ITEM_ENTITY).build())
+				.shouldVisualize(((ctx, entity) -> ItemVisual.isSupported(entity)))
+				.build()
+				.skipVanillaRender(ItemVisual::isSupported)
+				.apply(EXPERIMENTAL);
 
 	}
 
