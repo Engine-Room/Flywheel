@@ -72,8 +72,8 @@ layout(std140) uniform _FlwFrameUniforms {
 #define flw_cameraPosPrev (_flw_cameraPosPrev.xyz)
 #define flw_cameraLookPrev (_flw_cameraLookPrev.xyz)
 
-#define FLW_CAMERA_IN_FLUID_WATER 1
-#define FLW_CAMERA_IN_FLUID_LAVA 2
+#define FLW_CAMERA_IN_FLUID_WATER 1u
+#define FLW_CAMERA_IN_FLUID_LAVA 2u
 #define FLW_CAMERA_IN_FLUID_UNKNOWN 0xFFFFFFFFu
 
 #define FLW_CAMERA_IN_BLOCK_POWDER_SNOW 1
