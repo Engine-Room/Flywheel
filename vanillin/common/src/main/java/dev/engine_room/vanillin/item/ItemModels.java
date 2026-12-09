@@ -194,9 +194,6 @@ public class ItemModels {
 		var model = getModel(itemStack);
 
 		boolean notEquipped = displayContext == ItemDisplayContext.GUI || displayContext == ItemDisplayContext.GROUND || displayContext == ItemDisplayContext.FIXED;
-//		if (itemStack.is(Items.TRIDENT) && !notEquipped) {
-//			return EmptyModel.INSTANCE;
-//		}
 
 		if (notEquipped) {
 			ItemModel deeperModel = getDeeperModel(model, itemStack, displayContext, clientLevel);
@@ -207,8 +204,6 @@ public class ItemModels {
 
 			model = deeperModel;
 		}
-
-		Vanillin.LOGGER.info("getActualItemModel: {} {}", itemStack, model);
 
 		return model;
 	}

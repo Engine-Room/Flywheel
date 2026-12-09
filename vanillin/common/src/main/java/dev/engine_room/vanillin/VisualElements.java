@@ -5,6 +5,7 @@ import dev.engine_room.vanillin.elements.FireElement;
 import dev.engine_room.vanillin.elements.ShadowElement;
 import dev.engine_room.vanillin.visuals.BlockDisplayVisual;
 import dev.engine_room.vanillin.visuals.ItemFrameVisual;
+import dev.engine_room.vanillin.visuals.ItemDisplayVisual;
 import dev.engine_room.vanillin.visuals.ItemVisual;
 import dev.engine_room.vanillin.visuals.MinecartVisual;
 import dev.engine_room.vanillin.visuals.TntMinecartVisual;
@@ -23,7 +24,7 @@ public class VisualElements {
 
 	// FIXME 1.21.11: port
 	public static final VisualElement.Unit<ItemEntity> ITEM_ENTITY = ItemVisual::new;
-//	public static final VisualElement.Unit<Display.ItemDisplay> ITEM_DISPLAY = ItemDisplayVisual::new;
+	public static final VisualElement.Unit<Display.ItemDisplay> ITEM_DISPLAY = ItemDisplayVisual::new;
 	public static final VisualElement.Unit<Display.BlockDisplay> BLOCK_DISPLAY = BlockDisplayVisual::new;
 	// FIXME 1.21.11: port
 	public static final VisualElement.Unit<ItemFrame> ITEM_FRAME = ItemFrameVisual::new;
