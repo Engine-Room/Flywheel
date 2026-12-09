@@ -23,6 +23,11 @@ public final class Materials {
 			.cardinalLightingMode(CardinalLightingMode.OFF)
 			.build();
 
+	public static final Material CUTOUT_ITEM = SimpleMaterial.builder()
+			.texture(TextureAtlas.LOCATION_ITEMS)
+			.cutout(CutoutShaders.ONE_TENTH)
+			.build();
+
 	public static final Material TRANSLUCENT_BLOCK = SimpleMaterial.builder()
 			.cutout(CutoutShaders.EPSILON)
 			.transparency(Transparency.ORDER_INDEPENDENT)
@@ -51,6 +56,7 @@ public final class Materials {
 
 	// FIXME 1.21.11: missing TextureTransform.ENTITY_GLINT_TEXTURING
 	public static final Material GLINT_ENTITY = SimpleMaterial.builderOf(GLINT)
+			.texture(ItemFeatureRenderer.ENCHANTED_GLINT_ARMOR)
 			.build();
 
 	public static final Material TRANSLUCENT_ITEM_ENTITY_BLOCK = SimpleMaterial.builder()
