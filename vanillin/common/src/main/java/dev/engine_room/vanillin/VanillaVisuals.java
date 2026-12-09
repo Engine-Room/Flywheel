@@ -4,7 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
+import dev.engine_room.vanillin.visuals.ItemDisplayVisual;
 import dev.engine_room.vanillin.visuals.ItemVisual;
+import net.minecraft.world.entity.decoration.ItemFrame;
 
 import org.jspecify.annotations.Nullable;
 
@@ -60,12 +62,11 @@ public class VanillaVisuals {
 		builder(EntityType.BLOCK_DISPLAY).factory(BlockDisplayVisual::new)
 				.apply(STABLE);
 
-		// FIXME 1.21.11: port
-//		composable(EntityType.ITEM_DISPLAY).with(element(VisualElements.ITEM_DISPLAY).build())
-//				.shouldVisualize((ctx, e) -> ItemDisplayVisual.shouldVisualize(e))
-//				.build()
-//				.skipVanillaRender(ItemDisplayVisual::shouldVisualize)
-//				.apply(EXPERIMENTAL);
+		composable(EntityType.ITEM_DISPLAY).with(element(VisualElements.ITEM_DISPLAY).build())
+				.shouldVisualize((ctx, e) -> ItemDisplayVisual.shouldVisualize(e))
+				.build()
+				.skipVanillaRender(ItemDisplayVisual::shouldVisualize)
+				.apply(EXPERIMENTAL);
 
 		minecart(EntityType.CHEST_MINECART, ModelLayers.CHEST_MINECART)
 				.apply(STABLE);
@@ -93,7 +94,6 @@ public class VanillaVisuals {
 //		itemFrame(EntityType.ITEM_FRAME).apply(EXPERIMENTAL);
 //		itemFrame(EntityType.GLOW_ITEM_FRAME).apply(EXPERIMENTAL);
 
-		// FIXME 1.21.11: port
 		composable(EntityType.ITEM)
 				.with(element(VisualElements.FIRE).build())
 				.with(element(VisualElements.SHADOW).configure(new ShadowElement.Config(0.15f, 0.75f))
