@@ -2,6 +2,7 @@ package dev.engine_room.vanillin.visuals;
 
 import java.util.Objects;
 
+import dev.engine_room.vanillin.Vanillin;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 
 import org.jspecify.annotations.Nullable;
@@ -145,6 +146,10 @@ public class ItemDisplayVisual extends AbstractEntityVisual<Display.ItemDisplay>
 
 	public static boolean shouldVisualize(Display.ItemDisplay itemDisplay) {
 		var state = itemDisplay.itemRenderState();
-		return state != null && ItemModels.isSupported(state.itemStack());
+		if (state == null) {
+			return false;
+		}
+		Vanillin.LOGGER.info("{} {}", state.itemStack(), ItemModels.isSupported(state.itemStack()));
+		return state != null && ItemModels.isSupported(state.itemStack(), state.itemTransform());
 	}
 }
