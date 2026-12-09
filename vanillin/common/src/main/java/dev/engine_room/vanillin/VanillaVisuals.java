@@ -4,7 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
+import dev.engine_room.vanillin.visuals.ItemFrameVisual;
 import dev.engine_room.vanillin.visuals.ItemVisual;
+import net.minecraft.world.entity.decoration.ItemFrame;
 
 import org.jspecify.annotations.Nullable;
 
@@ -90,8 +92,8 @@ public class VanillaVisuals {
 				.apply(STABLE);
 
 		// FIXME 1.21.11: port
-//		itemFrame(EntityType.ITEM_FRAME).apply(EXPERIMENTAL);
-//		itemFrame(EntityType.GLOW_ITEM_FRAME).apply(EXPERIMENTAL);
+		itemFrame(EntityType.ITEM_FRAME).apply(EXPERIMENTAL);
+		itemFrame(EntityType.GLOW_ITEM_FRAME).apply(EXPERIMENTAL);
 
 		// FIXME 1.21.11: port
 		composable(EntityType.ITEM)
@@ -107,13 +109,13 @@ public class VanillaVisuals {
 	}
 
 	// FIXME 1.21.11: port
-//	public static <T extends ItemFrame> EntityVisualizerBuilder<T> itemFrame(EntityType<T> type) {
-//		return composable(type)
-//				.with(element(VisualElements.ITEM_FRAME).build())
-//				.shouldVisualize((ctx, entity) -> ItemFrameVisual.shouldVisualize(entity))
-//				.build()
-//				.skipVanillaRender(ItemFrameVisual::shouldVisualize);
-//	}
+	public static <T extends ItemFrame> EntityVisualizerBuilder<T> itemFrame(EntityType<T> type) {
+		return composable(type)
+				.with(element(VisualElements.ITEM_FRAME).build())
+				.shouldVisualize((ctx, entity) -> ItemFrameVisual.shouldVisualize(entity))
+				.build()
+				.skipVanillaRender(ItemFrameVisual::shouldVisualize);
+	}
 
 	public static <T extends AbstractMinecart> EntityVisualizerBuilder<T> minecart(EntityType<T> type, ModelLayerLocation variant) {
 		return composable(type)

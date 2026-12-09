@@ -9,7 +9,8 @@
     "CuboidItemModelWrapperAccessor",
     "SelectItemModelAccessor",
     "RangeSelectItemModelAccessor",
-    "ConditionalItemModelAccessor"
+    "ConditionalItemModelAccessor",
+    "BlockStateModelWrapperAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

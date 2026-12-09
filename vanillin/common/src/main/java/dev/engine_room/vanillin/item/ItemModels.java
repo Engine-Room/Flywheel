@@ -86,7 +86,11 @@ public class ItemModels {
 	}
 
 	public static boolean isSupported(ItemStack stack) {
-		return !stack.is(NO_INSTANCING) && isSupported(getModel(stack), stack);
+		return !stack.is(NO_INSTANCING) && isSupported(getModel(stack), stack, ItemDisplayContext.GROUND);
+	}
+
+	public static boolean isSupported(ItemStack stack, ItemDisplayContext ctx) {
+		return !stack.is(NO_INSTANCING) && isSupported(getModel(stack), stack, ctx);
 	}
 
 	public static ItemModel getModel(ItemStack stack) {
@@ -95,7 +99,7 @@ public class ItemModels {
 				.getItemModel(stack.get(DataComponents.ITEM_MODEL));
 	}
 
-	private static @Nullable ItemModel getDeeperModel(ItemModel model, ItemStack itemStack, @Nullable ClientLevel clientLevel) {
+	private static @Nullable ItemModel getDeeperModel(ItemModel model, ItemStack itemStack, ItemDisplayContext ctx, @Nullable ClientLevel clientLevel) {
 		Class<? extends ItemModel> c = model.getClass();
 
 		if (c == CuboidItemModelWrapper.class) {
@@ -111,11 +115,12 @@ public class ItemModels {
 								null,
 								null,
 								42,
-								ItemDisplayContext.GROUND
+								ctx
 						),
 						clientLevel
 					),
 					itemStack,
+					ctx,
 					clientLevel
 			);
 		}
@@ -155,23 +160,25 @@ public class ItemModels {
 			return getDeeperModel(
 					rangeSelectItemModel.vanillin$models()[index],
 					itemStack,
+					ctx,
 					clientLevel
 			);
 		}
 
 		if (c == ConditionalItemModel.class) {
-			ConditionalItemModelAccessor rangeSelectItemModel = (ConditionalItemModelAccessor) model;
-			boolean test = rangeSelectItemModel.vanillin$property().get(
+			ConditionalItemModelAccessor conditionalItemModelAccessor = (ConditionalItemModelAccessor) model;
+			boolean test = conditionalItemModelAccessor.vanillin$property().get(
 					itemStack,
 					null,
 					null,
 					42,
-					ItemDisplayContext.GROUND
+					ctx
 			);
 
 			return getDeeperModel(
-					test ? rangeSelectItemModel.vanillin$onTrue() : rangeSelectItemModel.vanillin$onFalse(),
+					test ? conditionalItemModelAccessor.vanillin$onTrue() : conditionalItemModelAccessor.vanillin$onFalse(),
 					itemStack,
+					ctx,
 					clientLevel
 			);
 		}
@@ -192,7 +199,7 @@ public class ItemModels {
 //		}
 
 		if (notEquipped) {
-			ItemModel deeperModel = getDeeperModel(model, itemStack, clientLevel);
+			ItemModel deeperModel = getDeeperModel(model, itemStack, displayContext, clientLevel);
 
 			if (deeperModel == null) {
 				return EmptyModel.INSTANCE;
@@ -206,7 +213,7 @@ public class ItemModels {
 		return model;
 	}
 
-	public static boolean isSupported(ItemModel model, @Nullable ItemStack itemStack) {
+	public static boolean isSupported(ItemModel model, @Nullable ItemStack itemStack, ItemDisplayContext ctx) {
 		Class<? extends ItemModel> c = model.getClass();
 
 		if (c == CuboidItemModelWrapper.class) {
@@ -217,9 +224,9 @@ public class ItemModels {
 			return false;
 		}
 
-		ItemModel deeperModel = getDeeperModel(model, itemStack, null);
+		ItemModel deeperModel = getDeeperModel(model, itemStack, ctx, null);
 
-		return deeperModel != null && isSupported(deeperModel, itemStack);
+		return deeperModel != null && isSupported(deeperModel, itemStack, ctx);
 	}
 
 	public static Model get(Level level, ItemStack itemStack, ItemDisplayContext displayContext) {
