@@ -20,7 +20,7 @@ public class GlFence {
 	public boolean isSignaled() {
 		int result;
 		try (var memoryStack = MemoryStack.stackPush()) {
-			long checkPtr = memoryStack.ncalloc(Integer.BYTES, 0, Integer.BYTES);
+			long checkPtr = memoryStack.ncalloc(Integer.BYTES, 1, Integer.BYTES);
 			nglGetSynciv(fence, GL_SYNC_STATUS, 1, MemoryUtil.NULL, checkPtr);
 
 			result = MemoryUtil.memGetInt(checkPtr);
