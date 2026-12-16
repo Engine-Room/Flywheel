@@ -51,33 +51,38 @@ public final class BlockStateModelBufferer {
 
 		long seed = state.getSeed(pos);
 		random.setSeed(seed);
-		model.collectParts(level, pos, state, random, parts);
 
-		Minecraft minecraft = Minecraft.getInstance();
-		GameRenderState gameRenderState = minecraft.gameRenderer.getGameRenderState();
-		BlockColors blockColors = minecraft.getBlockColors();
+		try {
+			model.collectParts(level, pos, state, random, parts);
 
-		// See ModelBlockRenderer#tesselateBlock
-		boolean useAo = gameRenderState.optionsRenderState.ambientOcclusion;
-		boolean perPartAo = NeoForgeClientConfig.INSTANCE.handleAmbientOcclusionPerPart.getAsBoolean();
-		boolean ao = useAo && (perPartAo || parts.isEmpty() || switch(parts.getFirst().ambientOcclusion()) {
-			case TRUE -> true;
-			case DEFAULT -> state.getLightEmission(level, pos) == 0;
-			case FALSE -> false;
-		});
-		emitters.prepareForModel(ao);
+			Minecraft minecraft = Minecraft.getInstance();
+			GameRenderState gameRenderState = minecraft.gameRenderer.getGameRenderState();
+			BlockColors blockColors = minecraft.getBlockColors();
 
-		ModelBlockRenderer blockRenderer = new ModelBlockRenderer(useAo, false, blockColors);
+			// See ModelBlockRenderer#tesselateBlock
+			boolean useAo = gameRenderState.optionsRenderState.ambientOcclusion;
+			boolean perPartAo = NeoForgeClientConfig.INSTANCE.handleAmbientOcclusionPerPart.getAsBoolean();
+			boolean ao = useAo && (perPartAo || parts.isEmpty() || switch(parts.getFirst().ambientOcclusion()) {
+				case TRUE -> true;
+				case DEFAULT -> state.getLightEmission(level, pos) == 0;
+				case FALSE -> false;
+			});
+			emitters.prepareForModel(ao);
 
-		PoseStack finalPoseStack = poseStack;
-		ScopedValue.where(EMITTER_MANAGER, emitters).run(() ->
-			blockRenderer.tesselateBlock((_, _, _, quad, instance) -> {
-				finalPoseStack.pushPose();
-				ChunkSectionLayer layer = quad.materialInfo().layer();
-				emitters.getEmitter(layer).putBakedQuad(finalPoseStack.last(), quad, instance);
-				finalPoseStack.popPose();
-			}, 0, 0, 0, level, pos, state, model, seed)
-		);
+			ModelBlockRenderer blockRenderer = new ModelBlockRenderer(useAo, false, blockColors);
+
+			PoseStack finalPoseStack = poseStack;
+			ScopedValue.where(EMITTER_MANAGER, emitters).run(() ->
+					blockRenderer.tesselateBlock((_, _, _, quad, instance) -> {
+						finalPoseStack.pushPose();
+						ChunkSectionLayer layer = quad.materialInfo().layer();
+						emitters.getEmitter(layer).putBakedQuad(finalPoseStack.last(), quad, instance);
+						finalPoseStack.popPose();
+					}, 0, 0, 0, level, pos, state, model, seed)
+			);
+		} finally {
+			parts.clear();
+		}
 
 		return emitters.end();
 	}
@@ -139,15 +144,20 @@ public final class BlockStateModelBufferer {
 				random.setSeed(seed);
 
 				BlockStateModel model = modelManager.getBlockStateModelSet().get(state);
-				model.collectParts(level, pos, state, random, parts);
 
-				// See ModelBlockRenderer#tesselateBlock
-				boolean ao = useAo && (perPartAo || parts.isEmpty() || switch(parts.getFirst().ambientOcclusion()) {
-					case TRUE -> true;
-					case DEFAULT -> state.getLightEmission(level, pos) == 0;
-					case FALSE -> false;
-				});
-				emitters.prepareForModel(ao);
+				try {
+					model.collectParts(level, pos, state, random, parts);
+
+					// See ModelBlockRenderer#tesselateBlock
+					boolean ao = useAo && (perPartAo || parts.isEmpty() || switch(parts.getFirst().ambientOcclusion()) {
+						case TRUE -> true;
+						case DEFAULT -> state.getLightEmission(level, pos) == 0;
+						case FALSE -> false;
+					});
+					emitters.prepareForModel(ao);
+				} finally {
+					parts.clear();
+				}
 
 				PoseStack finalPoseStack = poseStack;
 				ScopedValue.where(EMITTER_MANAGER, emitters).run(() ->
