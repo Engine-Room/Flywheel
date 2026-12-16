@@ -67,7 +67,7 @@ public final class BlockStateModelBufferer {
 		});
 		emitters.prepareForModel(ao);
 
-		ModelBlockRenderer blockRenderer = new ModelBlockRenderer(useAo, true, blockColors);
+		ModelBlockRenderer blockRenderer = new ModelBlockRenderer(useAo, false, blockColors);
 
 		PoseStack finalPoseStack = poseStack;
 		ScopedValue.where(EMITTER_MANAGER, emitters).run(() ->

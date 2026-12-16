@@ -54,7 +54,7 @@ public final class BlockStateModelBufferer {
 		boolean defaultAo = useAo && state.getLightEmission() == 0;
 		emitters.prepareForModel(useAo, defaultAo);
 
-		AltModelBlockRenderer altModelBlockRenderer = Renderer.get().altModelBlockRenderer(useAo, true, blockColors);
+		AltModelBlockRenderer altModelBlockRenderer = Renderer.get().altModelBlockRenderer(useAo, false, blockColors);
 
 		PoseStack finalPoseStack = poseStack;
 		QuadEmitter quadEmitter = Renderer.get().quadEmitter((quad) -> {
