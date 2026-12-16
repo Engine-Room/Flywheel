@@ -37,7 +37,7 @@ layout(std140) uniform _FlwLevelUniforms {
 #define flw_light0Direction (_flw_light0Direction.xyz)
 #define flw_light1Direction (_flw_light1Direction.xyz)
 
-#define FLW_DIMENSION_OVERWORLD 0
-#define FLW_DIMENSION_NETHER 1
-#define FLW_DIMENSION_END 2
+#define FLW_DIMENSION_OVERWORLD 0u
+#define FLW_DIMENSION_NETHER 1u
+#define FLW_DIMENSION_END 2u
 #define FLW_DIMENSION_UNKNOWN 0xFFFFFFFFu

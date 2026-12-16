@@ -1,5 +1,5 @@
 void flw_instanceVertex(in FlwInstance i) {
-    uint vertexInGlyph = flw_vertexId % 4;
+    uint vertexInGlyph = flw_vertexId % 4u;
 
     uint yIndex = ((vertexInGlyph + 1u) >> 1u) & 1u;
 

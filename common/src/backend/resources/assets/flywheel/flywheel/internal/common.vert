@@ -76,7 +76,7 @@ flat out uvec2 _flw_ids;
 #endif
 
 void _flw_main(in FlwInstance instance, in uint stableInstanceID, in uint baseVertex) {
-    flw_vertexId = gl_VertexID - baseVertex;
+    flw_vertexId = uint(gl_VertexID) - baseVertex;
 
     _flw_layoutVertex();
     flw_instanceVertex(instance);
