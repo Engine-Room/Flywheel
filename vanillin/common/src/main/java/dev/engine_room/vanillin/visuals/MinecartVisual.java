@@ -1,5 +1,11 @@
 package dev.engine_room.vanillin.visuals;
 
+import dev.engine_room.flywheel.api.model.Model;
+import dev.engine_room.flywheel.lib.model.SingleMeshModel;
+import dev.engine_room.flywheel.lib.model.part.MeshTree;
+import dev.engine_room.flywheel.lib.model.part.ModelTree;
+import net.minecraft.client.model.geom.ModelLayers;
+
 import org.joml.Matrix4f;
 import org.joml.Matrix4fStack;
 import org.jspecify.annotations.Nullable;
@@ -36,6 +42,9 @@ import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.HashMap;
+import java.util.Map;
+
 public class MinecartVisual<T extends AbstractMinecart> extends AbstractEntityVisual<T> implements SimpleTickableVisual, SimpleDynamicVisual {
 	private static final Identifier TEXTURE = Identifier.withDefaultNamespace("textures/entity/minecart/minecart.png");
 	private static final Material MATERIAL = SimpleMaterial.builder()
@@ -49,6 +58,8 @@ public class MinecartVisual<T extends AbstractMinecart> extends AbstractEntityVi
 	private static final BlockModelRenderState BLOCK_MODEL_RENDER_STATE = new BlockModelRenderState();
 	private static final BlockDisplayContext BLOCK_DISPLAY_CONTEXT = BlockDisplayContext.create();
 
+	private static final ModelLayerLocation BODY_LAYER = ModelLayers.MINECART;
+
 	private final InstanceTree instances;
 	@Nullable
 	private TransformedInstance contents;
@@ -60,7 +71,27 @@ public class MinecartVisual<T extends AbstractMinecart> extends AbstractEntityVi
 	public MinecartVisual(VisualizationContext ctx, T entity, float partialTick, ModelLayerLocation layerLocation) {
 		super(ctx, entity, partialTick);
 
-		instances = InstanceTree.create(instancerProvider(), ModelTrees.of(layerLocation, MATERIAL));
+		instances = InstanceTree.create(instancerProvider(), ModelTrees.of(BODY_LAYER, MATERIAL, () -> {
+			MeshTree meshTree = MeshTree.of(BODY_LAYER);
+
+			Map<String, ModelTree> children = new HashMap<>();
+
+			Model sideModel = null;
+			for (int i = 0; i < meshTree.childCount(); i++) {
+				String childName = meshTree.childName(i);
+				MeshTree childTree = meshTree.child(i);
+				if (childName.equals("bottom")) { // bottom
+					children.put(childName, new ModelTree(new SingleMeshModel(childTree.mesh(), MATERIAL), childTree.initialPose(), new HashMap<>()));
+				} else { // side
+					if (sideModel == null) {
+						sideModel = new SingleMeshModel(childTree.mesh(), MATERIAL);
+					}
+					children.put(childName, new ModelTree(sideModel, childTree.initialPose(), new HashMap<>()));
+				}
+			}
+
+			return new ModelTree(null, meshTree.initialPose(), children);
+		}));
 		blockState = entity.getDisplayBlockState();
 		contents = createContentsInstance();
 
