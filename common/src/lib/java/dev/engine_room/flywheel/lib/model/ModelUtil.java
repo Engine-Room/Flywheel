@@ -78,8 +78,12 @@ public final class ModelUtil {
 
 	@Nullable
 	public static Material getItemMaterial(RenderType renderType) {
-		if (renderType == Sheets.cutoutBlockSheet()) {
+		if (renderType == Sheets.cutoutBlockItemSheet()) {
 			return Materials.CUTOUT_BLOCK;
+		}
+
+		if (renderType == Sheets.cutoutItemSheet()) {
+			return Materials.CUTOUT_ITEM;
 		}
 
 		if (renderType == Sheets.translucentBlockItemSheet()) {
