@@ -5,7 +5,12 @@
   "compatibilityLevel": "JAVA_25",
   "client": [
     "BlockModelRenderStateAccessor",
-    "ChestRendererAccessor"
+    "ChestRendererAccessor",
+    "CuboidItemModelWrapperAccessor",
+    "SelectItemModelAccessor",
+    "RangeSelectItemModelAccessor",
+    "ConditionalItemModelAccessor",
+    "BlockStateModelWrapperAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -26,6 +26,10 @@ public final class RendererReloadCache<T, U> implements Function<T, U> {
 		return map.computeIfAbsent(key, factory);
 	}
 
+	public final U computeIfAbsent(T key, Function<T, U> provider) {
+		return map.computeIfAbsent(key, provider);
+	}
+
 	@Override
 	public final U apply(T t) {
 		return get(t);
