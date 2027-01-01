@@ -1,0 +1,14 @@
+{
+  "command.flywheel.backend.set": "Flywheel Backend теперь называется %s",
+  "command.flywheel.limit_updates.set.on": "Ограничение обновления теперь включено",
+  "argument.flywheel_backend.id.unknown": "Неизвестный бэкэнд %s",
+  "command.flywheel.limit_updates.get.off": "Ограничение обновления в настоящее время отключено",
+  "command.flywheel.use_light_directions.get.on": "Использование световых направлений",
+  "command.flywheel.backend.set.unavailable": "Запрошенный бэкэнд %s недоступен",
+  "command.flywheel.use_light_directions.set.off": "Установите световые направления для выключения",
+  "command.flywheel.backend.get": "Текущий бэкэнд Flywheel — %s.",
+  "command.flywheel.limit_updates.get.on": "Ограничение обновления в настоящее время включено",
+  "command.flywheel.use_light_directions.set.on": "Установите световые направления на",
+  "command.flywheel.use_light_directions.get.off": "Не использовать световые направления",
+  "command.flywheel.limit_updates.set.off": "Ограничение обновления теперь отключено"
+}
